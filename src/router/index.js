@@ -26,5 +26,17 @@ export default defineRouter(function (/* { store, ssrContext } */) {
     history: createHistory(process.env.VUE_ROUTER_BASE)
   })
 
+    Router.beforeEach((to, from, next) => {
+    const publicPages = ['/login']
+    const authRequired = !publicPages.includes(to.path)
+
+    if (authRequired && !sessionStorage.getItem('user')) {
+      // Redirect to login page if not authenticated
+      next({ path: 'login', query: { nextURL: to.path } })
+    } else {
+      next()
+    }
+  })
+
   return Router
 })

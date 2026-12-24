@@ -1,0 +1,17 @@
+:root {
+    --q-color-primary: #d17f5f;
+    --q-color-secondary: #f7f1e1;
+    --q-color-accent: #e7c77a;
+    --q-color-dark: #4b3b36;
+    --q-color-positive: #4caf50;
+    --q-color-negative: #f44336;
+    --q-color-info: #2196f3;
+    --q-color-warning: #ff9800;
+    --header-font-family: 'Playfair Display', serif;
+    --body-font-family: 'Lato', sans-serif;
+    --sub-header-font-family: 'Allura', cursive;
+    }
+
+    .text-h5 {
+    font-family: var(--sub-header-font-family);
+    }
