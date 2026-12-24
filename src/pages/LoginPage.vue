@@ -1,132 +1,191 @@
 <template>
   <div class="login-page bg-primary">
-  <div class="text-center">
-    <q-avatar
-      class="q-ma-lg text-center"
-      size="3xl"
-      circle
-      style="margin: 20px auto; width: 150px; height: 150px"
-    >
-      <img src="~/assets/inverse-fb-logo.png" />
-    </q-avatar>
-  </div>
-  <div class="text-h4 text-center q-mt-sm q-mb-lg text-white">Login</div>
-  <div class="text-subtitle1 text-center text-positive q-mt-sm">{{ state.status }}</div>
-  <q-card elevated class="q-ma-md q-pa-md q-mt-lg">
-    <q-form ref="myForm" class="q-gutter-md form" greedy @submit="login" @reset="resetFields">
-      <q-input
-        outlined
-        placeholder="email input"
-        id="email"
-        v-model="state.email"
-        :rules="[isRequired, isValidEmail]"
-      />
-      <q-input
-        outlined
-        placeholder="password input"
-        id="password"
-        type="password"
-        v-model="state.password"
-        :rules="[isRequired]"
-      />
-      <q-btn label="Login" type="submit" />
-      <q-btn label="Reset" type="reset" />
-    </q-form>
-  </q-card>
+    <img src="../assets/inverse-fb-logo.png" alt="Francine's Bakery" class="bakery-logo" />
+
+    <q-card flat class="login-card">
+      <div class="login-heading text-center">
+        <h1>Welcome Back</h1>
+        <p>Sign in to your account</p>
+      </div>
+
+      <q-form class="q-gutter-md" @submit="login" @reset="resetFields">
+        <q-input
+          outlined
+          label="Email address"
+          type="email"
+          v-model="state.email"
+          :rules="[isRequired, isValidEmail]"
+          autocomplete="email"
+        >
+          <template v-slot:prepend>
+            <q-icon name="mail_outline" />
+          </template>
+        </q-input>
+
+        <q-input
+          outlined
+          label="Password"
+          :type="state.showPassword ? 'text' : 'password'"
+          v-model="state.password"
+          :rules="[isRequired]"
+          autocomplete="current-password"
+        >
+          <template v-slot:prepend>
+            <q-icon name="lock_outline" />
+          </template>
+
+          <template v-slot:append>
+            <q-icon
+              :name="state.showPassword ? 'visibility_off' : 'visibility'"
+              class="cursor-pointer"
+              @click="state.showPassword = !state.showPassword"
+            />
+          </template>
+        </q-input>
+
+        <q-banner v-if="state.status" rounded class="bg-red-1 text-negative">
+          {{ state.status }}
+        </q-banner>
+
+        <q-btn
+          unelevated
+          no-caps
+          color="primary"
+          label="Sign In"
+          type="submit"
+          class="full-width login-btn"
+          :loading="state.loading"
+        />
+      </q-form>
+    </q-card>
   </div>
 </template>
 
-<script>
+<script setup>
 import { reactive } from 'vue'
 import { poster } from '../utils/apiutil'
-import { useRouter, useRoute } from 'vue-router'
+import { useRouter } from 'vue-router'
 
-export default {
-  setup() {
-    const router = useRouter()
-    const route = useRoute()
+const router = useRouter()
 
-    let state = reactive({
-      status: '',
-      email: '',
-      password: '',
-    })
+const state = reactive({
+  status: '',
+  email: '',
+  password: '',
+  loading: false,
+  showPassword: false,
+})
 
-    // Validation rules
-    const isRequired = (val) => {
-      return !!val || 'field is required'
+const isRequired = (val) => {
+  return !!val || 'This field is required'
+}
+
+const isValidEmail = (val) => {
+  const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
+
+  return emailPattern.test(val) || 'Invalid email address'
+}
+
+const login = async () => {
+  if (state.loading) return
+
+  state.loading = true
+  state.status = ''
+
+  try {
+    const credentials = {
+      email: state.email,
+      password: state.password,
     }
 
-    // This function checks if the email is in a valid format
-    const isValidEmail = (val) => {
-      const emailPattern =
-        /^(?=[a-zA-Z0-9@._%+-]{6,254}$)[a-zA-Z0-9._%+-]{1,64}@(?:[a-zA-Z0-9-]{1,63}\.){1,8}[a-zA-Z]{2,63}$/
-      return emailPattern.test(val) || 'Invalid email format'
+    const payload = await poster('user/login', credentials)
+
+    if (!payload?.token || payload.token.includes('failed')) {
+      state.status = 'Invalid email or password'
+      return
     }
 
-    // This login function is called when the form is submitted
-    const login = async () => {
-      state.status = 'Logging in...'
-      let userHelper = {
-        email: state.email,
-        password: state.password,
-      }
-      try {
-        let payload = await poster('user/login', userHelper)
-        if (!payload.token.includes('failed')) {
-          sessionStorage.setItem('user', JSON.stringify(payload))
-          state.status = 'Login successful'
-          router.push({ path: '/home' })
-        } else {
-          state.status = payload.token
-        }
-      } catch (error) {
-        state.status = error.message
-      }
-    }
+    sessionStorage.setItem('user', JSON.stringify(payload))
 
-    // Reset fields function
-    const resetFields = () => {
-      state.status = ''
-      state.email = ''
-      state.password = ''
-    }
+    await router.push('/home')
+  } catch (error) {
+    console.log('erroor: ', error)
+    state.status = 'Unable to sign in. Please try again.'
+  } finally {
+    state.loading = false
+  }
+}
 
-    return { state, login, resetFields, isRequired, isValidEmail, router, route }
-  },
+const resetFields = () => {
+  state.status = ''
+  state.email = ''
+  state.password = ''
+  state.showPassword = false
 }
 </script>
 <style scoped>
-  @import url('https://fonts.googleapis.com/css2?family=Allura&family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100;1,300;1,400;1,700;1,900&family=Parisienne&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap');
-  @import url(https://db.onlinewebfonts.com/c/5d900b8762046f33be68532eed5ca378?family=Mostra+N+W00+Reg+AltA);
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600&family=Lato:wght@400;500;600&display=swap');
+
 .login-page {
-  background: $primary;
-  margin: -100px auto 0 auto;
-  height: 100vh;
+  min-height: 100vh;
   display: flex;
   flex-direction: column;
   justify-content: center;
+  align-items: center;
+  padding: 40px 20px;
+  font-family: 'Lato', sans-serif;
 }
-.text-h4 {
-  font-weight: 400;
-  text-transform: uppercase;
-  letter-spacing: 2px;
-  font-family: 'Playfair Display', serif;
-}
-.q-avatar img {
+
+.bakery-logo {
+  width: 160px;
+  height: 160px;
   object-fit: contain;
-  max-width: 100%;
-  height: auto;
-  border: 2px solid #fff;
+  margin-bottom: 30px;
 }
-.q-card {
+
+.login-card {
   width: 100%;
-  max-width: 600px;
-  padding: 3rem 2rem 2rem 2rem;
-  margin: 0 auto;
-  border-radius: 8px;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  max-width: 450px;
+  padding: 40px;
+  border-radius: 12px;
+  background-color: #fffdf9;
+  box-shadow: 0 15px 50px rgba(0, 0, 0, 0.12);
 }
 
+.login-heading {
+  margin-bottom: 30px;
+}
 
+.login-heading h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: 32px;
+  font-weight: 500;
+  line-height: 1.3;
+  margin: 0 0 10px;
+  color: var(--q-primary);
+}
+
+.login-heading p {
+  font-size: 14px;
+  color: #777;
+  margin: 0;
+}
+
+.login-btn {
+  height: 48px;
+  font-size: 15px;
+  letter-spacing: 0.5px;
+  border-radius: 6px;
+}
+
+@media (max-width: 600px) {
+  .login-card {
+    padding: 28px 22px;
+  }
+
+  .bakery-logo {
+    width: 120px;
+    height: 120px;
+  }
+}
 </style>

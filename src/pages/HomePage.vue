@@ -1,17 +1,14 @@
 <template>
-
-
   <div class="column flex-center">
     <section class="banner-section">
       <div class="banner-items">
-      <div class="banner-welcome text-center">Welcome to</div>
-      <div class="logo-container text-center">
-      <img src="~/assets/inverse-fb-logo.png" alt="Alta Logo" />
-      <div class="text-center banner-title">Francine's Bakery</div>
+        <div class="banner-welcome text-center">Welcome to</div>
+        <div class="logo-container text-center">
+          <img src="~/assets/inverse-fb-logo.png" alt="Alta Logo" />
+          <div class="text-center banner-title">Francine's Bakery</div>
+        </div>
+        <div class="banner-subtitle text-center">Savory Pies, Pizza, & Wine</div>
       </div>
-      <div class="banner-subtitle text-center">Savory Pies, Pizza, & Wine</div>
-      </div>
-
     </section>
     <section class="about-us-section q-pa-md q-mt-lg q-mb-lg">
       <div class="text-center text-h3 q-mb-md">About Us</div>
@@ -39,34 +36,42 @@
           <div class="menu-items q-mt-lg">
             <div class="menu-item">
               <div class="text-h6">Freshly Baked Bread</div>
-              <div class="text-body">Savor the aroma and taste of our artisanal breads, baked fresh daily.</div>
+              <div class="text-body">
+                Savor the aroma and taste of our artisanal breads, baked fresh daily.
+              </div>
             </div>
             <div class="menu-item q-mt-md">
               <div class="text-h6">Decadent Pastries</div>
-              <div class="text-body">Indulge in our selection of pastries, crafted with
-                                      the finest ingredients.</div>
+              <div class="text-body">
+                Indulge in our selection of pastries, crafted with the finest ingredients.
+              </div>
             </div>
             <div class="menu-item q-mt-md">
               <div class="text-h6">Gourmet Sandwiches</div>
-              <div class="text-body">Enjoy our gourmet sandwiches made with fresh, local ingredients.</div>
+              <div class="text-body">
+                Enjoy our gourmet sandwiches made with fresh, local ingredients.
+              </div>
             </div>
             <div class="menu-item q-mt-md">
               <div class="text-h6">Gourmet Sandwiches</div>
-              <div class="text-body">Enjoy our gourmet sandwiches made with fresh, local ingredients.</div>
+              <div class="text-body">
+                Enjoy our gourmet sandwiches made with fresh, local ingredients.
+              </div>
             </div>
             <div class="menu-item q-mt-md">
               <div class="text-h6">Gourmet Sandwiches</div>
-              <div class="text-body">Enjoy our gourmet sandwiches made with fresh, local ingredients.</div>
+              <div class="text-body">
+                Enjoy our gourmet sandwiches made with fresh, local ingredients.
+              </div>
             </div>
           </div>
           <q-btn flat label="View Full Menu" class="q-mt-lg menu-btn" to="/menu" />
         </div>
 
         <div class="menu-section-item menu-secion-image-item">
-          <img src="img/baker-2.png" alt="Pizza 1">
+          <img src="img/baker-2.png" alt="Pizza 1" />
         </div>
       </div>
-
     </section>
     <section class="testimonials-section text-white q-pa-md q-mt-lg">
       <div class="testimonials-items row flex-center">
@@ -74,7 +79,11 @@
           <div class="text-h1 text-center q-mb-md">"</div>
           <div class="testiomonial-text-items">
             <div class="testimonial-text-item q-mb-lg text-center">
-              <div class="testimonial-text">Lorem ipsum dolor, sit amet consectetur adipisicing elit. Impedit officia odio voluptatibus id iure! Ullam quasi corrupti commodi mollitia sed architecto recusandae veniam facere aut officia, velit, placeat soluta pariatur!</div>
+              <div class="testimonial-text">
+                Lorem ipsum dolor, sit amet consectetur adipisicing elit. Impedit officia odio
+                voluptatibus id iure! Ullam quasi corrupti commodi mollitia sed architecto
+                recusandae veniam facere aut officia, velit, placeat soluta pariatur!
+              </div>
               <div class="testimonial-author">Jane Doe</div>
             </div>
           </div>
@@ -85,82 +94,77 @@
       <div class="text-center text-h3 gallery-title q-mt-lg q-mb-md">Gallery</div>
       <div class="gallery-items row flex-start">
         <div class="gallery-item column flex-center q-mx-sm">
-          <img src="img/pizza-2.png" alt="Gallery Image 2" style="height: 100%; width: 100%;"/>
+          <img src="img/pizza-2.png" alt="Gallery Image 2" style="height: 100%; width: 100%" />
         </div>
         <div class="gallery-item gallery-text-items q-mx-sm q-pt-lg">
           <div class="sub-title gallery-sub-title q-px-md">Discover Our Bakery</div>
           <div class="text-h4 q-mt-lg">A Feast for the Eyes</div>
           <div class="seperator"></div>
-          <div class="text-body gallery-text q-mb-lg">Explore our gallery to see the delightful creations and cozy ambiance that make Francine's Bakery a beloved spot in the community.</div>
+          <div class="text-body gallery-text q-mb-lg">
+            Explore our gallery to see the delightful creations and cozy ambiance that make
+            Francine's Bakery a beloved spot in the community.
+          </div>
 
-           <q-btn flat label="View Gallery" class="q-mt-lg gallery-btn" to="/gallery" />
-           <img src="img/bread-3.png" class="gallery-image" alt="Gallery Image 1" />
+          <q-btn flat label="View Gallery" class="q-mt-lg gallery-btn" to="/gallery" />
+          <img src="img/bread-3.png" class="gallery-image" alt="Gallery Image 1" />
         </div>
       </div>
     </section>
     <section class="contact-section q-pa-md q-mt-lg bg-primary text-white">
       <div class="contact-grid">
-
-      <div class="contact-col">
-        <div class="contact-item">
-          <div class="contact-label">Address</div>
-          <div class="contact-value">123 Bakery Lane, Sweet City, SC 12345</div>
+        <div class="contact-col">
+          <div class="contact-item">
+            <div class="contact-label">Address</div>
+            <div class="contact-value">123 Bakery Lane, Sweet City, SC 12345</div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-label">Phone</div>
+            <div class="contact-value"><a href="tel:+1234567890">(123) 456-7890</a></div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-label">Email</div>
+            <div class="contact-value">
+              <a href="mailto:francine@example.com">francine@example.com</a>
+            </div>
+          </div>
         </div>
-        <div class="contact-item">
-          <div class="contact-label">Phone</div>
-          <div class="contact-value"><a href="tel:+1234567890">(123) 456-7890</a></div>
-        </div>
-        <div class="contact-item">
-          <div class="contact-label">Email</div>
-          <div class="contact-value"><a href="mailto:francine@example.com">francine@example.com</a></div>
-        </div>
-      </div>
         <div class="contact-col">
           <img src="img/logo-1.png" alt="Francine's Bakery Logo" />
         </div>
-      <div class="contact-col">
-        <div class="contact-item">
-          <div class="contact-label">Open Hours</div>
-          <div class="contact-value">
-            Mon-Fri: 7am - 7pm<br />
-            Sat-Sun: 8am - 5pm
+        <div class="contact-col">
+          <div class="contact-item">
+            <div class="contact-label">Open Hours</div>
+            <div class="contact-value">
+              Mon-Fri: 7am - 7pm<br />
+              Sat-Sun: 8am - 5pm
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-label q-mt-lg">Follow Us</div>
+            <div class="contact-value">
+              <a href="#" class="social-link">Facebook</a> |
+              <a href="#" class="social-link">Instagram</a> |
+              <a href="#" class="social-link">Twitter</a>
+            </div>
           </div>
         </div>
-        <div class="contact-item">
-          <div class="contact-label q-mt-lg">Follow Us</div>
-          <div class="contact-value">
-            <a href="#" class="social-link">Facebook</a> |
-            <a href="#" class="social-link">Instagram</a> |
-            <a href="#" class="social-link">Twitter</a>
-          </div>
-        </div>
+        <q-btn flat label="Admin" class="admin-button" to="/admin" />
       </div>
-       <q-btn flat label="Admin" class="admin-button" to="/admin" />
-      </div>
-
-
     </section>
   </div>
-
-
-
 </template>
 <script>
 import { reactive, onMounted } from 'vue'
 import { fetcher, imageFetcher } from '../utils/apiutil'
 export default {
   setup() {
-
-
     let state = reactive({
       status: '',
       sections: [],
       aboutSection: {},
       aboutImages: [],
       imageData: null,
-
     })
-
 
     const getSectionByName = async (name) => {
       try {
@@ -198,22 +202,20 @@ export default {
     onMounted(async () => {
       await getSectionByName('About Us')
 
-        state.imageData = await getImageById(1)
-
+      state.imageData = await getImageById(1)
 
       //getAllSections()
-      }  )
+    })
     // state.aboutImages = await getImagesBySectionName('About Us')
 
     return { state, getSectionByName }
-  }
+  },
 }
 </script>
 
-
 <style lang="css" scoped>
-  @import url('https://fonts.googleapis.com/css2?family=Allura&family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100;1,300;1,400;1,700;1,900&family=Parisienne&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap');
-  @import url(https://db.onlinewebfonts.com/c/5d900b8762046f33be68532eed5ca378?family=Mostra+N+W00+Reg+AltA);
+@import url('https://fonts.googleapis.com/css2?family=Allura&family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100;1,300;1,400;1,700;1,900&family=Parisienne&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap');
+@import url(https://db.onlinewebfonts.com/c/5d900b8762046f33be68532eed5ca378?family=Mostra+N+W00+Reg+AltA);
 .text-h1 {
   font-weight: 300;
   font-size: 120px;
@@ -265,7 +267,7 @@ export default {
   width: 100%;
   padding-top: 80px;
   height: 100vh;
-  background: url('C:\Projects\FrancinesBakery\francinesbakery\src\assets\banner1.jpg') center/cover no-repeat;
+  background: url('~assets/banner1.jpg') center/cover no-repeat;
   display: flex;
   align-items: flex-start;
   color: white;
@@ -282,7 +284,7 @@ export default {
   letter-spacing: 2px;
   text-align: center;
 
-  font-family: "Mostra N W00 Reg AltA";
+  font-family: 'Mostra N W00 Reg AltA';
 }
 .banner-subtitle {
   font-size: 1.8em;
@@ -373,7 +375,7 @@ export default {
 .menu-section-text-items {
   padding: 2rem;
   margin: 4rem;
-    flex: 1 1 20%;
+  flex: 1 1 20%;
 }
 .menu-section-image-item {
   flex: 1 1 45%;
@@ -387,7 +389,6 @@ export default {
   padding: 0.5rem 1rem;
   text-align: center;
   margin: 2rem auto;
-
 }
 .testimonials-section {
   margin: 0 auto;
@@ -420,7 +421,7 @@ export default {
   text-transform: uppercase;
   margin-top: 0.5rem;
   text-align: right;
-  color: #c6a664
+  color: #c6a664;
 }
 .gallery-section {
   margin: 0 auto;
@@ -462,7 +463,7 @@ export default {
   max-width: 600px;
 }
 
-.gallery-image{
+.gallery-image {
   width: 600px;
   height: auto;
 }
@@ -474,10 +475,7 @@ export default {
   padding: 0.5rem 1rem;
   text-align: right;
   margin: 2rem auto 3rem auto;
-
 }
-
-
 
 .contact-section {
   margin: 0 auto;
@@ -523,5 +521,4 @@ export default {
 .social-link:hover {
   text-decoration: underline;
 }
-
 </style>
