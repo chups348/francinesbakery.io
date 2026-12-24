@@ -43,8 +43,8 @@ export default defineConfig((ctx) => {
 
     // Full list of options: https://v2.quasar.dev/quasar-cli-webpack/quasar-config-file#build
     build: {
-      // publicPath: '/',
-      vueRouterMode: 'hash', // available values: 'hash', 'history'
+      publicPath: '/francinesbakery.io/',
+      vueRouterMode: 'hash',
 
       // webpackTranspile: false,
 
